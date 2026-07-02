@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Video Controller</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-area">
+        <div class="logo-glow"></div>
+        <span class="logo-icon">⚡</span>
+        <h1>Local Video HUD</h1>
+      </div>
+      <p class="subtitle">Playlist Navigator & Speed Controller</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content">
+      <!-- Status Card -->
+      <section class="card status-card" id="status-card">
+        <div class="status-header">
+          <span class="status-dot pulse" id="status-dot"></span>
+          <span class="status-text" id="status-text">Checking permissions...</span>
+        </div>
+        
+        <!-- Instruction for file:// access -->
+        <div class="permission-guide" id="permission-guide" style="display: none;">
+          <p class="warning-text">Chrome restricts access to local folders by default.</p>
+          <div class="steps">
+            <div class="step">
+              <span class="step-num">1</span>
+              <p>Click the button below to open Extension details.</p>
+            </div>
+            <div class="step">
+              <span class="step-num">2</span>
+              <p>Toggle <strong>"Allow access to file URLs"</strong> to <strong>ON</strong>.</p>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="btn-settings">Configure Extension Settings</button>
+        </div>
+
+        <!-- Success Message -->
+        <div class="success-guide" id="success-guide" style="display: none;">
+          <p class="success-text">🎉 Everything is set! Open any video file in Chrome to see the overlay controller.</p>
+          <div class="quick-tips">
+            <strong>Quick Start:</strong>
+            <ul>
+              <li>Drag & drop a video from your folder into a blank Chrome tab.</li>
+              <li>Or, press <kbd>Ctrl</kbd> + <kbd>O</kbd> and select a video file.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shortcuts Card -->
+      <section class="card shortcuts-card">
+        <h3>Keyboard Shortcuts</h3>
+        <div class="shortcut-list">
+          <div class="shortcut-item">
+            <span class="shortcut-desc">Speed Up</span>
+            <kbd class="keycap">]</kbd>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-desc">Slow Down</span>
+            <kbd class="keycap">[</kbd>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-desc">Reset Speed (1.0x)</span>
+            <kbd class="keycap">\</kbd>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-desc">Next Video</span>
+            <kbd class="keycap">N</kbd> or <kbd class="keycap">Shift</kbd>+<kbd class="keycap">N</kbd>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-desc">Previous Video</span>
+            <kbd class="keycap">P</kbd> or <kbd class="keycap">Shift</kbd>+<kbd class="keycap">P</kbd>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-desc">Toggle Autoplay</span>
+            <kbd class="keycap">A</kbd> or <kbd class="keycap">Shift</kbd>+<kbd class="keycap">A</kbd>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Local Video Speed HUD &bull; V1.0.0</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

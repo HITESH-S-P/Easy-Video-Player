@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Local Video Speed HUD & Playlist Navigator",
+  "version": "1.0.0",
+  "description": "Always-on-screen speed controls, keyboard shortcuts, and folder playlist navigation for local video files.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "file:///*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "file:///*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
